@@ -18,7 +18,7 @@ def find_nearest_road_segment(lat, lon):
 def calculate_road_condition_risk(road_quality):
     """Calculates risk score from numeric RoadQuality (1–10 scale)."""
     if road_quality is None or pd.isna(road_quality):
-        return 0, "Road quality data unavailable."
+        return 0, "Data Unavailable."
     
     try:
         road_quality = float(road_quality)
@@ -27,13 +27,13 @@ def calculate_road_condition_risk(road_quality):
     
     # Interpret numeric value
     if road_quality <= 3:
-        return 80, f"Road Quality: Poor ({road_quality})"
+        return 80, f"Poor ({road_quality})"
     elif road_quality <= 6:
-        return 40, f"Road Quality: Moderate ({road_quality})"
+        return 40, f"Moderate ({road_quality})"
     elif road_quality <= 8:
-        return 20, f"Road Quality: Good ({road_quality})"
+        return 20, f"Good ({road_quality})"
     else:  # 9–10
-        return 5, f"Road Quality: Excellent ({road_quality})"
+        return 5, f"Excellent ({road_quality})"
 
 def calculate_speed_risk(current_speed_kmh, speed_limit_kmh):
     """Calculates a risk score based on exceeding the road's speed limit."""
